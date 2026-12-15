@@ -1,0 +1,4 @@
+flask>=3.0
+gunicorn>=22.0
+mutagen>=1.47
+pillow>=10.3

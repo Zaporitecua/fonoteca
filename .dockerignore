@@ -1,0 +1,11 @@
+**/__pycache__
+*.pyc
+**/*:Zone.Identifier
+.git
+.env
+.env.example
+.gitignore
+README.md
+README.es.md
+LICENSE
+docs/

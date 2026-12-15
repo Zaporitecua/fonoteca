@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="{{ lang }}" data-ed="papel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{{ name }}</title>
+<link rel="icon" href="static/favicon.svg?v={{ v }}" type="image/svg+xml">
+<link rel="preload" href="static/vendor/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/vendor/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/vendor/fonts/fonts.css?v={{ v }}">
+<link rel="stylesheet" href="static/style.css?v={{ v }}">
+</head>
+<body data-name="{{ name }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18.5 6.2v11.6c0 .7-.8 1.1-1.4.7l-8.3-5.8a.85.85 0 0 1 0-1.4l8.3-5.8c.6-.4 1.4 0 1.4.7z" fill="currentColor"/><rect x="5" y="5.5" width="2.4" height="13" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5.5 6.2v11.6c0 .7.8 1.1 1.4.7l8.3-5.8a.85.85 0 0 0 0-1.4L6.9 5.5c-.6-.4-1.4 0-1.4.7z" fill="currentColor"/><rect x="16.6" y="5.5" width="2.4" height="13" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h3.2c2 0 3.2 1 4.2 2.6l2.3 4C14.2 15.2 15.4 16.5 17.5 16.5h3"/><path d="M3.5 17h3.2c1.5 0 2.5-.6 3.3-1.6"/><path d="M14.1 8.6c.9-1 1.9-1.6 3.4-1.6h3"/><path d="M18 4.5 20.5 7 18 9.5"/><path d="M18 14 20.5 16.5 18 19"/></g></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 20 6l-3 3"/><path d="M4 11.5V10a4 4 0 0 1 4-4h12"/><path d="M7 21l-3-3 3-3"/><path d="M20 12.5V14a4 4 0 0 1-4 4H4"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.3-4.4-9-9.2C1.8 7.4 4 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.9 1.2-1.8 2.8-2.9 4.8-2.9 3.2 0 5.4 2.9 4.2 6.3-1.7 4.8-9 9.2-9 9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart-on" viewBox="0 0 24 24"><path d="M12 20s-7.3-4.4-9-9.2C1.8 7.4 4 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.9 1.2-1.8 2.8-2.9 4.8-2.9 3.2 0 5.4 2.9 4.2 6.3-1.7 4.8-9 9.2-9 9.2z" fill="currentColor"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h8"/></g><path d="M15.5 14.2v5.6c0 .5.5.8 1 .5l4.2-2.8c.4-.3.4-.8 0-1.1l-4.2-2.8c-.5-.3-1 0-1 .6z" fill="currentColor"/></symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v8.5A1.5 1.5 0 0 1 19 16h-7.5L7 19.8V16H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M7.5 8.6h9M7.5 11.8h5.5"/></g></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3.5 9.3h3.3L11.3 5.6c.5-.4 1.2 0 1.2.6v11.6c0 .6-.7 1-1.2.6l-4.5-3.7H3.5z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15.6 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/></g></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.3h3.3L11.3 5.6c.5-.4 1.2 0 1.2.6v11.6c0 .6-.7 1-1.2.6l-4.5-3.7H3.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6.5 12h1.6l1.4-3.2 2 7 2.1-8.6 1.7 6 1-1.2h1.2"/></g></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></g></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></g></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pl-add" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 15.6V5l7-1.6v3.4"/><circle cx="6.6" cy="15.9" r="2.9"/><path d="M18 12.2v8M14 16.2h8"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.2H5a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/></g></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="7" r="1.3"/><circle cx="15" cy="7" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="17" r="1.3"/><circle cx="15" cy="17" r="1.3"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h7"/><path d="M15 12.5v6M12 15.5h6"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="layers" aria-hidden="true">
+  <div class="field"><div class="field-arc" id="field-arc"></div></div>
+  <div class="bg-amb" id="bg-amb"></div>
+  <canvas id="vis"></canvas>
+  <div class="scrim"></div>
+</div>
+
+<header class="mast">
+  <a class="logo" href="#/" title="{{ t('nav.home') }}"><span class="logo-disc"></span><span class="logo-word"><i>fono</i><b>teca</b></span></a>
+  <nav class="nav" id="nav">
+    <a class="chip" data-nav="canciones" href="#/canciones"><i></i>{{ t('nav.songs') }}</a>
+    <a class="chip" data-nav="albumes" href="#/albumes"><i></i>{{ t('nav.albums') }}</a>
+    <a class="chip" data-nav="artistas" href="#/artistas"><i></i>{{ t('nav.artists') }}</a>
+    <a class="chip" data-nav="carpetas" href="#/carpetas"><i></i>{{ t('nav.folders') }}</a>
+    <a class="chip" data-nav="listas" href="#/listas"><i></i>{{ t('nav.playlists') }}</a>
+  </nav>
+  <label class="search" title="{{ t('search_tip') }}">
+    <svg><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="{{ t('search') }}" aria-label="{{ t('search') }}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <kbd>/</kbd>
+  </label>
+  <div class="mast-btns">
+    <button type="button" class="lang-btn" id="b-lang" title="{{ t('lang_btn') }}" aria-label="{{ t('lang_btn') }}">
+      <span{% if lang == 'es' %} class="on"{% endif %} data-lang="es">es</span><i>·</i><span{% if lang == 'en' %} class="on"{% endif %} data-lang="en">en</span>
+    </button>
+    <button class="ib" id="b-ed" title="{{ t('btn.edition') }}"><span class="ed-dot"></span></button>
+    <button class="ib" id="b-vis" title="{{ t('btn.visual') }}"><svg><use href="#i-wave"/></svg></button>
+    <button class="ib" id="b-set" title="{{ t('btn.settings') }}"><svg><use href="#i-sliders"/></svg></button>
+    <button class="ib" id="b-stage" title="{{ t('btn.stage') }}"><svg><use href="#i-expand"/></svg></button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="lib" id="lib" tabindex="-1"><div class="view" id="view"></div></section>
+  <section class="stage" id="stage">
+    <div class="st-head" id="st-head">
+      <div class="st-kicker" id="st-kicker"></div>
+      <h1 class="st-title" id="st-title"></h1>
+      <div class="st-sub" id="st-sub"></div>
+    </div>
+    <img class="bg-fig" id="bg-fig" alt="" hidden>
+    <div class="st-front">
+      <div class="st-lyric" id="st-lyric" hidden><p class="now"></p><p class="next"></p></div>
+      <figure class="st-shot" id="st-shot" hidden><img id="st-cover" alt=""><span class="sticker" id="st-sticker"></span></figure>
+      <ul class="st-specs" id="st-specs"></ul>
+      <div class="st-year" id="st-year"></div>
+      <div class="st-side" id="st-side"></div>
+      <div class="st-sign" id="st-sign"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="band">
+  <div class="np">
+    <button class="np-cover" id="np-cover" title="{{ t('band.go_album') }}"><img id="np-img" alt=""></button>
+    <div class="np-text">
+      <div class="np-title" id="np-title"></div>
+      <div class="np-artist" id="np-artist"></div>
+    </div>
+    <button class="ib sm" id="b-fav" title="{{ t('band.like') }}"><svg><use href="#i-heart"/></svg></button>
+    <button class="ib sm" id="b-pladd" title="{{ t('band.pl_add') }}"><svg><use href="#i-pl-add"/></svg></button>
+  </div>
+  <div class="tp">
+    <div class="tp-btns">
+      <button class="ib" id="b-shuf" title="{{ t('band.shuffle') }}"><svg><use href="#i-shuffle"/></svg></button>
+      <button class="ib" id="b-prev" title="{{ t('band.prev') }}"><svg><use href="#i-prev"/></svg></button>
+      <button class="play" id="b-play" title="{{ t('band.play') }}"><svg><use href="#i-play"/></svg></button>
+      <button class="ib" id="b-next" title="{{ t('band.next') }}"><svg><use href="#i-next"/></svg></button>
+      <button class="ib" id="b-rep" title="{{ t('band.repeat') }}"><svg><use href="#i-repeat"/></svg><span class="one">1</span></button>
+    </div>
+    <div class="tp-bar">
+      <span class="t" id="t-cur">0:00</span>
+      <div class="bar" id="bar"><div class="bar-buf" id="bar-buf"></div><div class="bar-fill" id="bar-fill"></div><div class="bar-knob" id="bar-knob"></div><div class="bar-tip" id="bar-tip"></div></div>
+      <span class="t" id="t-dur">0:00</span>
+    </div>
+  </div>
+  <div class="tools">
+    <span class="tp-state" id="tp-state"></span>
+    <button class="ib" id="b-lyr" title="{{ t('band.lyrics') }}"><svg><use href="#i-lyrics"/></svg></button>
+    <button class="ib" id="b-queue" title="{{ t('band.queue') }}"><svg><use href="#i-queue"/></svg><span class="badge" id="q-count"></span></button>
+    <div class="vol"><button class="ib" id="b-mute" title="{{ t('band.mute') }}"><svg><use href="#i-vol"/></svg></button><input type="range" id="vol" min="0" max="1" step="0.01" value="0.9" aria-label="{{ t('band.volume') }}"></div>
+  </div>
+</footer>
+
+<aside class="queue" id="queue" aria-label="{{ t('queue.tab') }}">
+  <div class="q-head">
+    <div><div class="kicker">{{ t('queue.up_next') }}</div><h2 class="q-title">{{ t('queue.title') }}</h2></div>
+    <button class="ib" id="q-close" title="{{ t('close') }}"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="chips" id="q-chips"></div>
+  <div class="q-list" id="q-list"></div>
+</aside>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="pop" id="pop-ed" hidden></div>
+<dialog class="sheet" id="settings"></dialog>
+<dialog class="sheet small" id="ask"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="drop-hint" id="drop-hint"><div><b>{{ t('drop.big') }}</b><span>{{ t('drop.small') }}</span></div></div>
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="i18n">{{ i18n|tojson }}</script>
+<script src="static/visual.js?v={{ v }}"></script>
+<script src="static/app.js?v={{ v }}"></script>
+</body>
+</html>

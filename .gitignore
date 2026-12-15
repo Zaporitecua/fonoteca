@@ -1,0 +1,11 @@
+# configuración local (rutas de tu equipo)
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# restos de Windows al copiar archivos desde WSL
+*:Zone.Identifier
+Thumbs.db
+desktop.ini

@@ -1,0 +1,32 @@
+services:
+  fonoteca:
+    build: .
+    image: fonoteca:latest
+    container_name: fonoteca
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"     # http://localhost:8080 · another port: PORT=8082 in .env
+    environment:
+      # Name shown at the top. Empty = "My fonoteca" / "Mi fonoteca", depending on the language.
+      LIBRARY_NAME: ${LIBRARY_NAME:-}
+      # What the app can see of your computer, read-only. On WSL, /mnt holds your Windows
+      # drives (C:, D:…); from the app (settings → music folder) you pick any folder inside it.
+      HOST_DIR: ${HOST_DIR:-/mnt}
+      # Optional starting folder (set it in .env). It can be changed later from the app.
+      MUSIC_DIR: ${MUSIC_DIR:-}
+      SCAN_INTERVAL: "120"       # seconds between checks for new, deleted or moved songs
+      TRANSCODE_CACHE_MB: "2048" # size cap of the conversion cache (WMA, APE, ALAC, AIFF, DSD…)
+      TRANSCODE_JOBS: "2"        # conversions in parallel
+      APP_USER: "admin"
+      APP_PASSWORD: ""           # if set, the browser asks for user and password (Basic Auth)
+      MAX_UPLOAD_MB: "30"        # largest background image that can be uploaded
+    volumes:
+      # Your drives, READ-ONLY: the app never modifies your files.
+      # To narrow it down, put something like HOST_DIR=/mnt/c/Users/YOUR_USER in .env
+      # On SELinux hosts (Fedora, RHEL, Oracle Linux) use :ro,z
+      - ${HOST_DIR:-/mnt}:/host:ro
+      # Index, playlists, favorites, settings, your background image, covers and conversions
+      - datos:/data
+
+volumes:
+  datos:
