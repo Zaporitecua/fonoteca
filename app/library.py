@@ -445,8 +445,40 @@ def read_meta(full, ext):
     return m
 
 
+_LRC_TS = re.compile(r"\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]")
+
+
+def _fix_lyrics(text):
+    """Arregla letras mal guardadas por algunos programas de descarga:
+    - saltos escritos como texto (\n literal) o perdidos, con una "n" pegada en su lugar
+      ("the heatn[00:11.28]Poppin'…"), que dejan toda la letra en un solo renglón;
+    - varios tiempos [mm:ss] en el mismo renglón, cada uno con su línea."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    if "\n" not in text and "\\n" in text:
+        text = text.replace("\\n", "\n")
+    if _LRC_TS.search(text):
+        lines = text.split("\n")
+        # un tiempo que viene después de texto empieza una línea nueva ("[00:01][00:05]x" se respeta)
+        text = re.sub(r"(?<=[^\]\n])\s*(" + _LRC_TS.pattern + ")", r"\n\1", text)
+        if len(lines) == 1:
+            parts = text.split("\n")
+            body = parts[:-1]
+            # si TODAS las líneas (menos la última) acaban en "n", esa n es el salto perdido
+            if len(body) >= 2 and all(x.endswith("n") for x in body):
+                text = "\n".join([x[:-1] for x in body] + parts[-1:])
+        return text
+    if "\n" not in text and len(text) > 80:
+        # sin tiempos y en un solo renglón: "…the heatnPoppin' pills…" → "…the heat\nPoppin' pills…"
+        rx = re.compile(r"(?<=[a-z0-9',!?)\]])n(?=[A-ZÁÉÍÓÚÑ¿¡\"(])")
+        if len(rx.findall(text)) >= 3:
+            text = rx.sub("\n", text)
+    return text
+
+
 def read_lyrics(full):
-    """Letra: primero .lrc/.txt al lado del archivo, luego la incrustada en las etiquetas."""
+    """Letra: la que tenga tiempos gana; si hay de los dos tipos, primero el .lrc/.txt al
+    lado del archivo y luego la incrustada en las etiquetas."""
+    found = []
     stem = os.path.splitext(full)[0]
     for ext, src in ((".lrc", "lrc"), (".LRC", "lrc"), (".txt", "txt")):
         p = stem + ext
@@ -454,18 +486,17 @@ def read_lyrics(full):
             raw = open(p, "rb").read()
             for enc in ("utf-8-sig", "cp1252", "latin-1"):
                 try:
-                    return {"text": raw.decode(enc), "source": src}
+                    found.append((raw.decode(enc), src))
+                    break
                 except UnicodeDecodeError:
                     continue
     try:
         mf = mutagen.File(full)
     except Exception:
         mf = None
-    if mf is None or mf.tags is None:
-        return {"text": "", "source": ""}
-    tags = mf.tags
+    tags = mf.tags if mf is not None else None
     try:
-        keys = list(tags.keys())
+        keys = list(tags.keys()) if tags is not None else []
     except Exception:
         keys = []
     for k in keys:
@@ -477,7 +508,13 @@ def read_lyrics(full):
             t = getattr(v, "text", None)
             t = t if isinstance(t, str) else _text(v)
             if t and t.strip():
-                return {"text": t, "source": "tag"}
+                found.append((t, "tag"))
+    found = [(_fix_lyrics(t), src) for t, src in found]
+    for t, src in found:
+        if len(_LRC_TS.findall(t)) >= 2:
+            return {"text": t, "source": src}
+    if found:
+        return {"text": found[0][0], "source": found[0][1]}
     return {"text": "", "source": ""}
 
 
