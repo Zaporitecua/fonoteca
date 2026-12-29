@@ -488,9 +488,8 @@ body:not(.playing) .st-kicker::before { background: var(--faint); box-shadow: no
 .st-year { position: absolute; top: 5.5%; right: 3.2%; font: 400 13px/1 "Michroma"; letter-spacing: .22em; }
 .st-side { position: absolute; right: 1.6%; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font: 500 12px/1 "Jost"; letter-spacing: .42em; color: var(--soft); white-space: nowrap; }
 .st-side b { font-weight: 500; font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", sans-serif; font-size: 15px; letter-spacing: .3em; color: var(--ink); }
-.st-sign { position: absolute; right: 3.2%; bottom: 4%; font: 500 13.5px/1 "Jost"; letter-spacing: .02em; }
 .jp { font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", sans-serif; }
-.st-specs, .st-lyric, .st-sub, .st-kicker, .st-year, .st-sign, .st-side {
+.st-specs, .st-lyric, .st-sub, .st-kicker, .st-year, .st-side {
   text-shadow: 0 0 2px var(--field), 0 0 6px var(--field), 0 0 14px var(--field), 0 0 24px var(--field);
 }
 body.no-track .st-specs { left: 5%; }

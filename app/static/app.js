@@ -1081,7 +1081,6 @@ function renderStage(t, animate = true) {
     }
     stageKicker();
     stageSide();
-    $("#st-sign").textContent = "@" + norm(L.name || "fonoteca").replace(/[^a-z0-9]+/g, "");
     fitTitle();
     title.classList.remove("swap"); shot.classList.remove("swap");
   };
